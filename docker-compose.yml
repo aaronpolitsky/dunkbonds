@@ -18,5 +18,11 @@ services:
       - db
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/postgres
+      RAILS_ENV: production
+      RACK_ENV: production
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      ERROR_PAGE_URL: https://s3.amazonaws.com/DUNKbonds/error/error.html
+      MAINTENANCE_PAGE_URL: https://s3.amazonaws.com/DUNKbonds/maint/maintenance.html
+      RAILS_LOG_TO_STDOUT: 'true'
 volumes:
   db_data:
